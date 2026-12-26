@@ -13,8 +13,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Same code that was running on alwaysdata.
-RUN git clone https://github.com/mohamedahmaddev/wasal.git /var/www/html \
-    && cd /var/www/html && git checkout -q 1832a4d && rm -rf .git
+RUN git clone https://github.com/mohamedahmaddev/wasal.git /tmp/app \
+    && cd /tmp/app && git checkout -q 1832a4d && rm -rf .git \
+    && cp -a /tmp/app/. /var/www/html/ && rm -rf /tmp/app
 
 WORKDIR /var/www/html
 
