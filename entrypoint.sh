@@ -40,4 +40,4 @@ php artisan storage:link 2>/dev/null || true
 envsubst '${PORT}' < docker/b4a-nginx.conf.template > /tmp/nginx.conf
 
 php-fpm -D
-exec nginx -c /tmp/nginx.conf -g 'daemon off;'
+exec nginx -c /tmp/nginx.conf -p /etc/nginx -g 'daemon off;'
